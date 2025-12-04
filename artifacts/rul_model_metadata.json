@@ -1,0 +1,19 @@
+{
+    "feature_names": [
+        "Air_temperature_K",
+        "Process_temperature_K",
+        "Rotational_speed_rpm",
+        "Torque_Nm",
+        "Tool_wear_min",
+        "Type_H",
+        "Type_L",
+        "Type_M",
+        "Temp_Delta",
+        "Power",
+        "Torque_Speed_Ratio"
+    ],
+    "model_type": "XGBRegressor",
+    "target_unit": "Days",
+    "mae_performance": 5.041690589406442,
+    "description": "Predicts Remaining Useful Life in Days. Trained on operational data (Target=0)."
+}

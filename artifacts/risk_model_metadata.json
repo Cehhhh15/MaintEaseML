@@ -1,0 +1,25 @@
+{
+    "model_type": "xgboost_classifier",
+    "risk_threshold_optimized": 0.034128665924072266,
+    "recall_at_threshold": 0.8275862068965517,
+    "input_features": [
+        "Air_temperature_K",
+        "Process_temperature_K",
+        "Rotational_speed_rpm",
+        "Torque_Nm",
+        "Tool_wear_min",
+        "Type_H",
+        "Type_L",
+        "Type_M",
+        "Temp_Delta",
+        "Power",
+        "Torque_Speed_Ratio"
+    ],
+    "description": "Predicts probability of machine failure (0-1). Use 'risk_threshold_optimized' for decision.",
+    "feature_explanation": {
+        "Temp_Delta": "Masalah Suhu / Overheating",
+        "Rotational_speed_rpm": "Masalah Putaran Mesin",
+        "Torque_Nm": "Masalah Kekuatan/Torsi",
+        "Tool_wear_min": "Keausan Alat (Perlu Ganti Komponen)"
+    }
+}

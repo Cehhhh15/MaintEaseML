@@ -1,0 +1,7 @@
+{
+    "model_type": "autoencoder",
+    "threshold": 0.05704648420214653,
+    "recall_score": 0.7586206896551724,
+    "precision_score": 0.0707395498392283,
+    "description": "Threshold optimized via F1-Score"
+}

@@ -71,10 +71,7 @@ def predict_machine_status(data: SensorData):
         # Logika 2: WARNING
         elif risk > WARNING_THRESHOLD or is_anomaly:
             machine_status = "WARNING"
-            if risk > WARNING_THRESHOLD:
-                recommendation = f"PERINGATAN (Risk {risk:.1%}). Indikasi awal: {diagnosis_raw}. Jadwalkan maintenance."
-            else:
-                recommendation = f"PERINGATAN SENSOR. Pola Anomali terdeteksi (Unusual Behavior). Cek kalibrasi sensor."
+            recommendation = f"PERINGATAN (Risk {risk:.1%}). Indikasi awal: {diagnosis_raw}. Jadwalkan maintenance."
                 
         # Logika 3: NORMAL
         else:

@@ -9,7 +9,7 @@ app = FastAPI(title="Predictive Maintenance API", version="2.1.0")
 print("[INIT] Initializing AI System...")
 ai_system = PredictiveMaintenanceSystem()
 
-# 1. Definisi Input Schema
+# Definisi Input Schema
 class SensorData(BaseModel):
     Product_ID: str = Field(..., alias="Product ID", example="M14860")
     Type: str = Field(..., example="M")
@@ -33,29 +33,24 @@ class SensorData(BaseModel):
             }
         }
 
-# 2. Endpoint Prediction
+# Endpoint Prediction
 @app.post("/predict")
 def predict_machine_status(data: SensorData):
     try:
         # Konversi data input ke dictionary
         input_dict = data.dict(by_alias=True)
-        
-        # Panggil AI System (Inference)
-        # Result berisi: diagnosis, risk_score, rul_prediction_days, dll.
         result = ai_system.predict(input_dict)
         
         # Cek jika inference error secara internal
         if result.get("status") == "error":
             raise HTTPException(status_code=500, detail=result.get("message"))
 
-        # --- FIX 1: Ambil Key yang BENAR ('diagnosis' bukan 'diagnosis_machine_learning') ---
-        # Jika key tidak ketemu, default ke 'Unknown' biar ketahuan kalau error
         diagnosis_raw = result.get("diagnosis", "Unknown") 
         risk = result.get("risk_score", 0)
         is_anomaly = result.get("is_anomaly", False)
         rul = result.get("rul_prediction_days", 0)
 
-        # --- LOGIKA KEPUTUSAN (Threshold Kalibrasi) ---
+        # Threshold Kalibrasi untuk Logika Keputusan
         CRITICAL_THRESHOLD = 0.85 
         WARNING_THRESHOLD = 0.65 
 
@@ -65,24 +60,23 @@ def predict_machine_status(data: SensorData):
         # Logika 1: CRITICAL
         if risk > CRITICAL_THRESHOLD:
             machine_status = "CRITICAL"
-            # Pastikan variabel diagnosis_raw dipakai di sini
-            recommendation = f"BAHAYA TINGGI (Risk {risk:.1%}). Terdeteksi: {diagnosis_raw}. STOP MESIN & PERIKSA."
+            recommendation = f"HIGH DANGER (Risk {risk:.1%}). Detected issue: {diagnosis_raw}. STOP THE MACHINE & INSPECT IMMEDIATELY."
             
         # Logika 2: WARNING
         elif risk > WARNING_THRESHOLD or is_anomaly:
             machine_status = "WARNING"
-            recommendation = f"PERINGATAN (Risk {risk:.1%}). Indikasi awal: {diagnosis_raw}. Jadwalkan maintenance."
+            recommendation = f"WARNING (Risk {risk:.1%}). Early indication: {diagnosis_raw}. Schedule maintenance."
                 
         # Logika 3: NORMAL
         else:
             machine_status = "NORMAL"
-            recommendation = f"Mesin Sehat (Risk {risk:.1%}). Estimasi sisa umur {rul:.1f} hari."
+            recommendation = f"Machine Normal (Risk {risk:.1%}). Estimated remaining useful life: {rul:.1f} days."
 
-        # --- FIX 2 & 3: Struktur Output Bersih & Tanpa Input Summary ---
+        # Response Output
         response = {
-            "api_status": "success",           # Status API (200 OK)
-            "machine_status": machine_status,  # Status Mesin (CRITICAL/WARNING/NORMAL)
-            "recommendation": recommendation,  # Teks untuk user
+            "api_status": "success",           # Status API
+            "machine_status": machine_status,  # Status Mesin
+            "recommendation": recommendation, 
             "metrics": {
                 "risk_score": round(risk, 4),
                 "anomaly_score": round(result.get("anomaly_score", 0), 4),
@@ -90,7 +84,6 @@ def predict_machine_status(data: SensorData):
                 "rul_days": round(rul, 1),
                 "diagnosis_detail": diagnosis_raw
             }
-            # Kita TIDAK memasukkan input_summary ke sini
         }
             
         return response

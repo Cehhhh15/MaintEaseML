@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 import uvicorn
 import traceback
-from inference_fix import PredictiveMaintenanceSystem 
+from Inference_func import PredictiveMaintenanceSystem 
 
 # Inisialisasi App & System
 app = FastAPI(title="Predictive Maintenance API", version="2.1.0")

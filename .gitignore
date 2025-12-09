@@ -1,5 +1,4 @@
 # Virtual environment
-.venv/
 venv/
 .env
 .vscode/
@@ -7,8 +6,6 @@ __pycache__/
 
 # Dataset folders and compressed dataset
 Dataset/
-Notebooks/
-Notebooks save/
 data/
 
 #file

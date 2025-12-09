@@ -4,14 +4,14 @@ import pandas as pd
 import os
 import json
 import warnings
-from tensorflow.keras.models import load_model
+from keras.models import load_model
 
 # Suppress Warnings (agar log API bersih)
 warnings.filterwarnings("ignore", category=UserWarning)
 
 class PredictiveMaintenanceSystem:
     def __init__(self, artifacts_path=None):
-        # 1. Setup Path
+        # Setup Path
         if artifacts_path is None:
             base_dir = os.path.dirname(os.path.abspath(__file__))
             artifacts_path = os.path.join(base_dir, "artifacts")
@@ -65,7 +65,7 @@ class PredictiveMaintenanceSystem:
         
         for col in required_raw_cols:
             if col not in data:
-                data[col] = 0 # Default value logic
+                data[col] = 0 
         
         df = pd.DataFrame([data])
         
@@ -75,12 +75,11 @@ class PredictiveMaintenanceSystem:
         df['Torque_Speed_Ratio'] = df['Torque [Nm]'] / (df['Rotational speed [rpm]'] + 1e-6)
         
         # One Hot Encoding Type
-        # Reset semua ke 0 dulu
+        # Reset semua ke 0
         df['Type_L'] = 0
         df['Type_M'] = 0
         df['Type_H'] = 0
         
-        # Set 1 sesuai input
         type_val = data.get('Type', 'L') 
         if f'Type_{type_val}' in df.columns:
             df[f'Type_{type_val}'] = 1
@@ -127,7 +126,6 @@ class PredictiveMaintenanceSystem:
             # Kasus 1: Risiko Tinggi 
             if risk_prob > 0.5:
                 final_status = "Critical"
-                # Jalankan Diagnostik hanya jika benar-benar berisiko
                 diag_id = self.model_diag.predict(X_df_raw_clean)[0]
                 diag_label = self.diag_mapping.get(str(int(diag_id)), "Unknown Failure")
                 
@@ -135,7 +133,6 @@ class PredictiveMaintenanceSystem:
             elif is_anomaly:
                 final_status = "Warning"
                 diag_label = "Unusual Behavior (Check Sensors)" 
-                # Kita TIDAK menjalankan model diagnostik agar tidak muncul "Tool Wear Failure" palsu
                 
             # Kasus 3: Sehat
             else:

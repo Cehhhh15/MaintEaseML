@@ -41,7 +41,7 @@ Sistem ini tidak menggunakan satu model tunggal, melainkan arsitektur **4-Model 
 
 ```text
 MaintEase-ML/
-├── artifacts/                  # Model tersimpan (.pkl, .h5) & Metadata JSON
+├── artifacts/              # Model tersimpan (.pkl, .h5) & Metadata JSON
 │   ├── anomaly_autoencoder.h5
 │   ├── diagnostic_mapping.json
 │   ├── diagnostic_xgboost.pkl
